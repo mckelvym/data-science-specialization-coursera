@@ -1,0 +1,62 @@
+https://github.com/new to create a new repository
+
+= Git: Start from scratch = 
+mkdir mylocalrepo
+git init
+git remote add origin https://github.com/yourUsername/test-repo.git
+
+= Git: Fork a repository = 
+https://help.github.com/articles/fork-a-repo
+git clone https://github.com/yourUsername/reponame.git
+
+= Git: Changes =
+git pull/git push
+http://git-scm.com/book/en/Git-Basics-Getting-a-Git-Repository
+http://gitready.com/beginner/2009/01/21/pushing-and-pulling.html
+
+= Git: Adding = 
+git add . (adds all new files)
+git add -u (updates tracking for files that changed or were deleted)
+git add -A (does both previous)
+
+= Git: Branches =
+git checkout -b branchname (create a branch)
+git branch (what branch you're on)
+git checkout master (switch back to master)
+
+= Markdown =
+
+Headings: ## secondary
+	  ### tertiary
+
+Unordered lists use '*' or '-'
+
+http://daringfireball.net/projects/markdown
+http://www.rstudio.com/ide/docs/authoring/using_markdown
+
+= R Packages =
+a <- available.packages()
+head(rownames(a), 3)
+install.packages("slidify")
+install.packages(c("slidify", "ggplot2", "devtools"))
+			      c(...,...) -> character vector
+Tools > Install Packages... (in R Studio)
+
+source("http://bioconductor.org/biocLite.R")
+biocLite()
+biocLite(c("GenomicFeatures", "AnnotationDbi"))
+http://www.bioconductor.org/install
+
+= Loading R Packages =
+library(ggplot2)
+search() -> functions exported by the package
+
+= Installing Rtools = 
+http://cran.r-project.org/bin/windows/Rtools/
+
+= Install devtools =
+find.package("devtools")
+install.packages("devtools")
+library(devtools)
+find_rtools()
+
