@@ -1,0 +1,70 @@
+Types of data questions:
+ - descriptive: describe set of data (e.g. census data); descriptions usually not generalized
+   http://books.google.com/ngrams
+ - exploratory: find relationships you didn't know about; useful for defining future studies
+   correlation does not imply causation
+   http://www.sdss.org - Sloan Digital Sky Survey
+ - inferential: small sample to say something about a larger population
+   estimating quantities and uncertainty, depends on population and sampling scheme
+ - predictive: use data on some object to predict values for another object
+   if x predicts y, does not mean x causes y
+   more data and simple model works well, prediction is hard
+   http://fivethirtyeight.blogs.nytimes.com
+   How Target figure out a teen girl was pregnant before her father did
+ - causal: what happens to one variable when you change another
+   randomized studies are required
+   relationships identified as average effects
+ - mechanistic: understand exact changes in variables that lead to changes in other variables for individual objects
+   hard to infer
+   deterministic equations
+   random component of data is measurement error
+   
+What is data?
+ - value of qualitative or quantitative variables belonging to a set of items (e.g. population)
+ - qualitative: country of origin, sex, treatment
+ - quantitative: height, weight, blood pressure
+
+Data is the second most important thing, the question is first.
+ - data will limit or enable the questions
+
+What about big data?
+ - depends on your perspective
+
+6 degrees of separation
+ - Travers and Milgram study (letters)
+ - Leskovec and Horvitz (messaging)
+
+Big or small, you need the right data. "Don't use Hadoop, your data isn't that big."
+
+Experimental Design
+ - Know and care about the analysis plan
+ - Have a plan for data and code sharing
+ - https://github.com & http://figshare.com 
+ - https://github.com/jtleek/datasharing
+ - Formulate your question in advance 
+
+Statistical inference
+ - Use a sample of the population with descriptive statistics to infer
+ - Variability
+ - Confounding - other variables interfere with an assumed relationship
+   Spurious correlation
+ - Randomization and blocking 
+   Fix variables. 
+   If unfixable, then stratify.
+   If statifiable, then randomize.
+
+Prediction 
+ - probability and sampling
+ - prediction vs. inference 
+
+Prediction key quantities
+ - sensitivity pr(positive test | disease)
+ - specificity pr(negative test | no disease)
+ - positive predictive value pr(disease | positive test)
+ - negative predictive value pr(no disease | negative test)
+ - accuracy pr(correct outcome)
+
+Summary
+ - Good experiments: have replication; measure variability; generalize to the problem you care about; are transparent
+ - Prediction is not inference, but both can be important
+ - Beware data dredging
