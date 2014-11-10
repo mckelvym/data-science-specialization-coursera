@@ -1,0 +1,261 @@
+cran.r-project.org
+
+An introduction to R
+Writing R extensions
+R Data import/export
+
+
+R version 3.1.1 (2014-07-10) -- "Sock it to Me"
+Copyright (C) 2014 The R Foundation for Statistical Computing
+Platform: x86_64-apple-darwin10.8.0 (64-bit)
+
+R is free software and comes with ABSOLUTELY NO WARRANTY.
+You are welcome to redistribute it under certain conditions.
+Type 'license()' or 'licence()' for distribution details.
+
+  Natural language support but running in an English locale
+
+R is a collaborative project with many contributors.
+Type 'contributors()' for more information and
+'citation()' on how to cite R or R packages in publications.
+
+Type 'demo()' for some demos, 'help()' for on-line help, or
+'help.start()' for an HTML browser interface to help.
+Type 'q()' to quit R.
+
+> install.package("boot")
+Error: could not find function "install.package"
+> install.packages("boot")
+trying URL 'http://cran.rstudio.com/bin/macosx/contrib/3.1/boot_1.3-13.tgz'
+Content type 'application/x-gzip' length 577399 bytes (563 Kb)
+opened URL
+==================================================
+downloaded 563 Kb
+
+
+The downloaded binary packages are in
+    /var/folders/61/4g_zlmy150g510yyjhv7qp7r0000gn/T//RtmpnOwplg/downloaded_packages
+> values <- 1:10
+> values
+ [1]  1  2  3  4  5  6  7  8  9 10
+> values[2]
+[1] 2
+> values <- (1,2,3,4,5)
+Error: unexpected ',' in "values <- (1,"
+> values <- vector(1,2,3,4,5)
+Error in vector(1, 2, 3, 4, 5) : unused arguments (3, 4, 5)
+> values
+ [1]  1  2  3  4  5  6  7  8  9 10
+> values$1
+Error: unexpected numeric constant in "values$1"
+> x <- c("a", "b", "c")
+> x[1]
+[1] "a"
+> x[0]
+character(0)
+> x[1:2]
+[1] "a" "b"
+> x[x>"a"]
+[1] "b" "c"
+> u <- x > "a"
+> u
+[1] FALSE  TRUE  TRUE
+> x[u]
+[1] "b" "c"
+> x <- matrix(1:6, 2, 3)
+> x[1,2]
+[1] 3
+> x
+     [,1] [,2] [,3]
+[1,]    1    3    5
+[2,]    2    4    6
+> x[1,]
+[1] 1 3 5
+> x[,1]
+[1] 1 2
+> x[1,2]
+[1] 3
+> x[1,2, drop=F]
+     [,1]
+[1,]    3
+> x[1,]
+[1] 1 3 5
+> x[1,,drop=F]
+     [,1] [,2] [,3]
+[1,]    1    3    5
+> x <-list(foo=1:4, bar=0.6)
+> x[1]
+$foo
+[1] 1 2 3 4
+
+> x$foo
+[1] 1 2 3 4
+> x[[1]]
+[1] 1 2 3 4
+> v <- int(1,3,4)
+Error: could not find function "int"
+> x["bar"]
+$bar
+[1] 0.6
+
+> x <-list(foo=1:4, bar=0.6, baz="hello")
+> x[c(1,3)]
+$foo
+[1] 1 2 3 4
+
+$baz
+[1] "hello"
+
+> name <-"foo"
+> x[[name]]
+[1] 1 2 3 4
+> x <- list(aardvark=1:5)
+> x$a
+[1] 1 2 3 4 5
+> x[["a"]]
+NULL
+> x <- c(1,2,NA,4,NA,5)
+> bad <- is.na(x)
+> bad
+[1] FALSE FALSE  TRUE FALSE  TRUE FALSE
+> x
+[1]  1  2 NA  4 NA  5
+> x[!bad]
+[1] 1 2 4 5
+> bad <- c(F,F,T,F,T,F)
+> bad
+[1] FALSE FALSE  TRUE FALSE  TRUE FALSE
+> x <- c(1,2,NA,4,NA,5)
+> y <- c("a", "b", NA, "d", NA, "f")
+> good <- complete.cases(x,y)
+> good
+[1]  TRUE  TRUE FALSE  TRUE FALSE  TRUE
+> x[good]
+[1] 1 2 4 5
+> y[good]
+[1] "a" "b" "d" "f"
+> x <- 1:4; y<-6:9
+> x+y
+[1]  7  9 11 13
+> x
+[1] 1 2 3 4
+> y
+[1] 6 7 8 9
+> x+y
+[1]  7  9 11 13
+> x > 2
+[1] FALSE FALSE  TRUE  TRUE
+> x >= 2
+[1] FALSE  TRUE  TRUE  TRUE
+> y == 8
+[1] FALSE FALSE  TRUE FALSE
+> x * y
+[1]  6 14 24 36
+> x / y
+[1] 0.1666667 0.2857143 0.3750000 0.4444444
+> x <- matrix(1:4, 2,2)
+> y <- matrix(rep(10,4), 2,2)
+> x *y
+     [,1] [,2]
+[1,]   10   30
+[2,]   20   40
+> x
+     [,1] [,2]
+[1,]    1    3
+[2,]    2    4
+> x / y
+     [,1] [,2]
+[1,]  0.1  0.3
+[2,]  0.2  0.4
+> x %*% y
+     [,1] [,2]
+[1,]   40   40
+[2,]   60   60
+> rep(10,4)
+[1] 10 10 10 10
+> 
+
+read.table, read.csv
+readLines
+source, dump
+dget, dput
+load
+unserialize
+
+write.table
+writeLines
+dump
+dput
+save
+serialize
+
+read.table
+ - file
+ - header T/F
+ - sep (columns)
+ - colClasses - char vec indicating class of each column
+ - nrows
+ - comment.char
+ - skip - lines to skip 
+ - stringsAsFactors
+
+initial <- read.table("wadem/Sim_week_key2.csv",  comment.char="", colClasses="numeric", header=T, sep=",", nrows=2481355)
+
+
+dump and dput preserve metadata
+
+> initial <- read.table("wadem/Sim_week_key2.csv",  comment.char="", colClasses="numeric", header=T, sep=",", nrows=2481355)
+> help(dump)
+> dump(initial, "wadem/Sim_week_key2_dump.txt")
+Error in FUN(X[[1L]], ...) : invalid first argument
+> dput(initial, "wadem/Sim_week_key2_dump.txt")
+> y <- data.frame(a=1, b="a")
+> dput(y)
+structure(list(a = 1, b = structure(1L, .Label = "a", class = "factor")), .Names = c("a", 
+"b"), row.names = c(NA, -1L), class = "data.frame")
+> dput(y, file="y.R")
+> new.y <- dget("y.R")
+> new.y
+  a b
+1 1 a
+> x <- "foo"
+> y <- data.frame(a=1, b="a")
+> dump(c("x, "y"), file="data.R")
+Error: unexpected symbol in "dump(c("x, "y"
+> dump(c("x", "y"), file="data.R")
+> rm(x,y)
+> source("data.R")
+> y
+  a b
+1 1 a
+> x
+[1] "foo"
+> 
+
+file, gzfile, bzfile, url
+
+> str(file)
+function (description = "", open = "", blocking = TRUE, 
+    encoding = getOption("encoding"), raw = FALSE)  
+> con <- file("data.R", "r")
+> con
+description       class        mode        text 
+   "data.R"      "file"         "r"      "text" 
+     opened    can read   can write 
+   "opened"       "yes"        "no" 
+> data <- read.csv(con)
+Error in read.table(file = file, header = header, sep = sep, quote = quote,  : 
+  more columns than column names
+> close(con)
+> con <- file("data.R", "r")
+> x <- readLines(con)
+> x
+[1] "x <-"                                                                                            
+[2] "\"foo\""                                                                                         
+[3] "y <-"                                                                                            
+[4] "structure(list(a = 1, b = structure(1L, .Label = \"a\", class = \"factor\")), .Names = c(\"a\", "
+[5] "\"b\"), row.names = c(NA, -1L), class = \"data.frame\")"                                         
+> close(con)
+> 
+
+

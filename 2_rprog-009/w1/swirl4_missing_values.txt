@@ -1,0 +1,218 @@
+Please choose a lesson, or type 0 to return to course menu.
+
+ 1: Basic Building Blocks      2: Sequences of Numbers       3: Vectors                 
+ 4: Missing Values             5: Subsetting Vectors         6: Matrices and Data Frames
+ 7: Logic                      8: lapply and sapply          9: vapply and tapply       
+10: Looking at Data           11: Simulation                12: Dates and Times         
+
+
+Selection: 4
+
+  |                                                                                               |   0%
+
+| Missing values play an important role in statistics and data analysis. Often, missing values must not
+| be ignored, but rather they should be carefully studied to see if there's an underlying pattern or
+| cause for their missingness.
+
+...
+
+  |=====                                                                                          |   5%
+
+| In R, NA is used to represent any value that is 'not available' or 'missing' (in the statistical
+| sense). In this lesson, we'll explore missing values further.
+
+...
+
+  |==========                                                                                     |  11%
+
+| Any operation involving NA generally yields NA as the result. To illustrate, let's create a vector
+| c(44, NA, 5, NA) and assign it to a variable x.
+
+> x <- c(44, NA, 5, NA) 
+
+| Nice work!
+
+  |===============                                                                                |  16%
+
+| Now, let's multiply x by 3.
+
+> x*3
+[1] 132  NA  15  NA
+
+| You nailed it! Good job!
+
+  |====================                                                                           |  21%
+
+| Notice that the elements of the resulting vector that correspond with the NA values in x are also NA.
+
+...
+
+  |=========================                                                                      |  26%
+
+| To make things a little more interesting, lets create a vector containing 1000 draws from a standard
+| normal distribution with y <- rnorm(1000).
+
+> y <- rnorm(1000)
+
+| You're the best!
+
+  |==============================                                                                 |  32%
+
+| Next, let's create a vector containing 1000 NAs with z <- rep(NA, 1000).
+
+> z <- rep(NA, 1000)
+
+| That's a job well done!
+
+  |===================================                                                            |  37%
+
+| Finally, let's select 100 elements at random from these 2000 values (combining y and z) such that we
+| don't know how many NAs we'll wind up with or what positions they'll occupy in our final vector --
+| my_data <- sample(c(y, z), 100).
+
+> my_data <- sample(c(y, z), 100)
+
+| You're the best!
+
+  |========================================                                                       |  42%
+
+| Let's first ask the question of where our NAs are located in our data. The is.na() function tells us
+| whether each element of a vector is NA. Call is.na() on my_data and assign the result to my_na.
+
+> is.na(my_data)
+  [1]  TRUE FALSE  TRUE  TRUE FALSE  TRUE  TRUE  TRUE FALSE  TRUE  TRUE FALSE FALSE  TRUE FALSE FALSE
+ [17] FALSE  TRUE FALSE  TRUE  TRUE FALSE  TRUE  TRUE  TRUE FALSE FALSE FALSE FALSE FALSE  TRUE FALSE
+ [33]  TRUE  TRUE FALSE FALSE  TRUE  TRUE  TRUE  TRUE FALSE FALSE  TRUE FALSE  TRUE  TRUE FALSE  TRUE
+ [49] FALSE FALSE FALSE  TRUE FALSE  TRUE  TRUE  TRUE  TRUE  TRUE FALSE  TRUE FALSE  TRUE  TRUE FALSE
+ [65]  TRUE  TRUE  TRUE FALSE  TRUE  TRUE  TRUE  TRUE FALSE  TRUE FALSE FALSE FALSE  TRUE FALSE  TRUE
+ [81] FALSE  TRUE  TRUE FALSE  TRUE  TRUE FALSE  TRUE FALSE  TRUE FALSE FALSE FALSE FALSE  TRUE  TRUE
+ [97]  TRUE  TRUE  TRUE FALSE
+
+| That's not exactly what I'm looking for. Try again. Or, type info() for more options.
+
+| Assign the result of is.na(my_data) to the variable my_na.
+
+> my_na <- is.na(my_data)
+
+| All that hard work is paying off!
+
+  |=============================================                                                  |  47%
+
+| Now, print my_na to see what you came up with.
+
+> my_na
+  [1]  TRUE FALSE  TRUE  TRUE FALSE  TRUE  TRUE  TRUE FALSE  TRUE  TRUE FALSE FALSE  TRUE FALSE FALSE
+ [17] FALSE  TRUE FALSE  TRUE  TRUE FALSE  TRUE  TRUE  TRUE FALSE FALSE FALSE FALSE FALSE  TRUE FALSE
+ [33]  TRUE  TRUE FALSE FALSE  TRUE  TRUE  TRUE  TRUE FALSE FALSE  TRUE FALSE  TRUE  TRUE FALSE  TRUE
+ [49] FALSE FALSE FALSE  TRUE FALSE  TRUE  TRUE  TRUE  TRUE  TRUE FALSE  TRUE FALSE  TRUE  TRUE FALSE
+ [65]  TRUE  TRUE  TRUE FALSE  TRUE  TRUE  TRUE  TRUE FALSE  TRUE FALSE FALSE FALSE  TRUE FALSE  TRUE
+ [81] FALSE  TRUE  TRUE FALSE  TRUE  TRUE FALSE  TRUE FALSE  TRUE FALSE FALSE FALSE FALSE  TRUE  TRUE
+ [97]  TRUE  TRUE  TRUE FALSE
+
+| Your dedication is inspiring!
+
+  |==================================================                                             |  53%
+
+| Everywhere you see a TRUE, you know the corresponding element of my_data is NA. Likewise, everywhere
+| you see a FALSE, you know the corresponding element of my_data is one of our random draws from the
+| standard normal distribution.
+
+...
+
+  |=======================================================                                        |  58%
+
+| In our previous discussion of logical operators, we introduced the `==` operator as a method of
+| testing for equality between two objects. So, you might think the expression my_data == NA yields the
+| same results as is.na(). Give it a try.
+
+> my_data == NA
+  [1] NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA
+ [34] NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA
+ [67] NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA
+[100] NA
+
+| That's the answer I was looking for.
+
+  |============================================================                                   |  63%
+
+| The reason you got a vector of all NAs is that NA is not really a value, but just a placeholder for a
+| quantity that is not available. Therefore the logical expression is incomplete and R has no choice but
+| to return a vector of the same length as my_data that contains all NAs.
+
+...
+
+  |=================================================================                              |  68%
+
+| Don't worry if that's a little confusing. The key takeaway is to be cautious when using logical
+| expressions anytime NAs might creep in, since a single NA value can derail the entire thing.
+
+...
+
+  |======================================================================                         |  74%
+
+| So, back to the task at hand. Now that we have a vector, my_na, that has a TRUE for every NA and FALSE
+| for every numeric value, we can compute the total number of NAs in our data.
+
+...
+
+  |===========================================================================                    |  79%
+
+| The trick is to recognize that underneath the surface, R represents TRUE as the number 1 and FALSE as
+| the number 0. Therefore, if we take the sum of a bunch of TRUEs and FALSEs, we get the total number of
+| TRUEs.
+
+...
+
+  |================================================================================               |  84%
+
+| Let's give that a try here. Call the sum() function on my_na to count the total number of TRUEs in
+| my_na, and thus the total number of NAs in my_data. Don't assign the result to a new variable.
+
+> sum(my_na)
+[1] 56
+
+| All that hard work is paying off!
+
+  |=====================================================================================          |  89%
+
+| Pretty cool, huh? Finally, let's take a look at the data to convince ourselves that everything 'adds
+| up'. Print my_data to the console.
+
+> my_data
+  [1]           NA -0.490884454           NA           NA -0.003340956           NA           NA
+  [8]           NA -1.811574664           NA           NA -1.706367061 -1.859966234           NA
+ [15]  0.107662776  0.758950962 -1.576518928           NA  2.305575312           NA           NA
+ [22] -0.755951102           NA           NA           NA  0.617246531 -0.592942235  1.021931388
+ [29]  0.791738275  1.676463000           NA  0.494287037           NA           NA  0.656677796
+ [36] -0.631718597           NA           NA           NA           NA -0.250836645 -0.223348215
+ [43]           NA  2.302807335           NA           NA -0.278807933           NA -0.398847473
+ [50] -0.256638796 -0.258805036           NA  0.107801055           NA           NA           NA
+ [57]           NA           NA  0.876477286           NA  1.732256645           NA           NA
+ [64] -0.486447883           NA           NA           NA  0.077097438           NA           NA
+ [71]           NA           NA  1.211577037           NA -1.615699484 -0.213426798  0.078446833
+ [78]           NA  0.534577972           NA -0.487115329           NA           NA -1.512245735
+ [85]           NA           NA -0.406666603           NA  0.912500609           NA  1.211904099
+ [92] -0.001109279  0.719978678 -0.747443749           NA           NA           NA           NA
+ [99]           NA -0.893369421
+
+| Great job!
+
+  |==========================================================================================     |  95%
+
+| Now that we've got NAs down pat, let's look at a second type of missing value -- NaN, which stands for
+| 'not a number'. To generate NaN, try dividing (using a forward slash) 0 by 0 now.
+
+> 0/0
+[1] NaN
+
+| You are doing so well!
+
+  |===============================================================================================| 100%
+
+| Let's do one more, just for fun. In R, Inf stands for infinity. What happens if you subtract Inf from
+| Inf?
+
+> Inf -Inf
+[1] NaN
+
+| Excellent job!
