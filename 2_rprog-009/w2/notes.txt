@@ -1,0 +1,263 @@
+if, else
+for
+while
+repeat
+break
+next
+return
+
+if (condition){
+} else {
+}
+
+y <- if(x>3) { 10 } else { 0 }
+
+for (i in 1:10) {
+	print(i)
+}
+
+x <- c("a", "b")
+for (i in seq_along(x)){
+	print(i)
+}
+
+x <- c("a", "b")
+for (letter in x){
+	print(letter)
+}
+
+x <- matrix(1:6, 2, 3)
+for (i in seq_len(nrow(x))){
+	for (j in seq_len(ncol(x))){
+		print(x[i,j])
+	}
+}
+
+count <- 0
+while (count < 10) {
+	print(count)
+	count <- count + 1
+}
+
+x0 <- 1
+tol <- 1e-8
+repeat {
+	x1 <- computeEstimate()
+	if (abs(x1-x0) < tol) {
+		break
+	}
+	else {
+		x0 <- x1
+	}
+}
+
+for (i in 1:100){
+	if (i <= 20){
+		next
+	}
+}
+
+Functions:
+add2 <- function(x,y){
+  x+y
+}
+
+above10 <- function(x){
+  use <- x > 10
+  x[use]
+}
+
+above <- function(x,n=10){
+  use <- x>n
+  x[use]
+}
+
+Mean of each column of a matrix
+columnMean <- function(x){
+  # x is a data.frame or matrix
+  ncols <- ncol(x)
+  means <- numeric(ncols)
+  for (i in 1:ncols){
+    means[i] <- mean(x[,i])
+  }
+  means
+}
+
+m <- matrix(1:20, 2,5)
+> m
+     [,1] [,2] [,3] [,4] [,5]
+[1,]    1    3    5    7    9
+[2,]    2    4    6    8   10
+> columnMean(m)
+[1] 1.5 3.5 5.5 7.5 9.5
+> 
+
+columnMean <- function(x, removeNA = T){
+  # x is a data.frame or matrix
+  ncols <- ncol(x)
+  means <- numeric(ncols)
+  for (i in 1:ncols){
+    means[i] <- mean(x[,i], na.rm = removeNA)
+  }
+  means
+}
+
+m[2,1] = NA
+> m
+     [,1] [,2] [,3] [,4] [,5]
+[1,]    1    3    5    7    9
+[2,]   NA    4    6    8   10
+> columnMean <- function(x, removeNA = T){
++     # x is a data.frame or matrix
++     ncols <- ncol(x)
++     means <- numeric(ncols)
++     for (i in 1:ncols){
++         means[i] <- mean(x[,i], na.rm = removeNA)
++     }
++     means
++ }
+> columnMean(m)
+[1] 1.0 3.5 5.5 7.5 9.5
+> 
+
+Functions have named arguments and can have default values.
+
+formals() returns a list of all the formal arguments of a function
+formals(columnMean)
+$x
+
+
+$removeNA
+T
+
+Order of operations for arguments:
+ - check for exact match of a named argument
+ - check for a partial match
+ - check for a positional match
+ 
+R uses lazy evaluation
+
+The "..." argument is for a variable number of arguments. This can be used to extend functions.
+myplot <- function(x,y,type="1",...){
+	plot(x,y,type=type,...)
+}
+
+Scoping order:
+ - search global
+ - search namespaces
+> search()
+ [1] ".GlobalEnv"        "tools:rstudio"    
+ [3] "package:stats"     "package:graphics" 
+ [5] "package:grDevices" "package:utils"    
+ [7] "package:datasets"  "package:methods"  
+ [9] "Autoloads"         "package:base" 
+ 
+R uses lexical (or static) scoping. 
+
+f <- function(x,y){
+	x^2 + y/z
+}
+
+Values of free variables are search for in the environment in which the function was defined.
+A function+environment = a closure or function closure
+
+make.power <- function(n){
+  pow <- function(x){
+    x^n
+  }
+  
+  pow
+}
+
+cube <- make.power(3)
+square <- make.power(2)
+cube(3)
+square(3)
+
+> ls(environment(cube))
+[1] "n"   "pow"
+> get("n", environment(cube))
+[1] 3
+
+Lexical vs. dynamic scoping
+
+y <- 10
+f <- function(x){
+	y <- 2
+	y^2 + g(x)
+}
+g <- function(x){
+	x*y #y=10
+}
+> f(3)
+[1] 34
+
+With lexical scoping, the value of y in the function g is looked up in the environment in which the function was defined, in this case the global environment, so y is 10.
+
+With dynamic scoping, the value of y is looked up in the environment from which the function was called.
+
+Other lexical scoping languages:
+ - scheme
+ - perl
+ - python
+ - lisp
+ 
+Consequences of lexical scoping:
+ - All objects must be stored in memory
+ - All functions must carry a pointer to their respective defining environments
+ - In S+, free variables are always looked up in the global workspace, so everything can be stored on disk
+ 
+Application optimization:
+ - Optimization routing in R like optim, lm, nlm, and optimize require you to pass a function whose argument is a vector of parameters
+ 
+Coding standards:
+ - text editor
+ - indentation
+ - limit width
+ 
+Dates and times
+ - Date class
+ - POSIXct or POSIXlt classes for time
+ - Dates: days since 1970-01-01
+ - Times: seconds since 1970-01-01
+ 
+> x <- as.Date("1970-01-01")
+> x
+[1] "1970-01-01"
+> unclass(x)
+[1] 0
+> unclass(as.Date("1970-01-02"))
+[1] 1
+
+POSIXct - large integers; useful for storing times in a data frame
+POSIXlt - list of items, e.g. day of week, year, month, day of month
+
+weekdays - day of the week
+month - month name
+quarters - quarter number
+
+> x <- Sys.time()
+> x
+[1] "2014-11-11 14:44:00 EST"
+> p <- as.POSIXlt(x)
+> p
+[1] "2014-11-11 14:44:00 EST"
+> names(unclass(p))
+ [1] "sec"    "min"    "hour"   "mday"   "mon"    "year"  
+ [7] "wday"   "yday"   "isdst"  "zone"   "gmtoff"
+> p$sec
+[1] 0.613766
+
+> datestring <- c("January 10, 2012 10:40", "December 9, 2011 9:10")
+> x <- strptime(datestring, "%B %d, %Y %H:%M")
+> x
+[1] "2012-01-10 10:40:00 EST" "2011-12-09 09:10:00 EST"
+> class(x)
+[1] "POSIXlt" "POSIXt" 
+> ?strptime
+
+> y <- as.POSIXct("2012-10-25 06:00:00", tz="GMT")
+> x <- as.POSIXct("2012-10-25 01:00:00")
+> y-x
+Time difference of 1 hours
+
