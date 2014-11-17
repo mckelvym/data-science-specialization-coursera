@@ -1,1 +1,1 @@
-str - display the internal structure of an R object
+str - display the internal structure of an R object
