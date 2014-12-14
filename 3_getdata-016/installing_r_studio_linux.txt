@@ -1,0 +1,28 @@
+Install the following:
+
+libcurl4-openssl-dev littler r-base r-base-core r-base-dev r-base-html r-bioc-affy
+r-bioc-affyio r-bioc-annotationdbi r-bioc-biobase r-bioc-biocgenerics
+r-bioc-biocinstaller  r-bioc-biomart r-bioc-biostrings
+r-bioc-biovizbase r-bioc-bsgenome  r-bioc-genomicfeatures
+r-bioc-genomicranges r-bioc-graph r-bioc-gviz r-bioc-iranges
+r-bioc-preprocesscore r-bioc-rsamtools r-bioc-rtracklayer
+r-bioc-xvector r-cran-bitops r-cran-boot r-cran-catools r-cran-chron
+r-cran-class r-cran-cluster r-cran-codetools r-cran-colorspace
+r-cran-date r-cran-dbi r-cran-dichromat r-cran-digest
+r-cran-downloader r-cran-evaluate r-cran-foreign r-cran-formula
+r-cran-gdata r-cran-gplots r-cran-gtools  r-cran-hdf5 r-cran-hmisc
+r-cran-kernsmooth r-cran-labeling r-cran-lattice  r-cran-latticeextra
+r-cran-lmtest r-cran-mapproj r-cran-maps r-cran-mass  r-cran-matrix
+r-cran-mgcv r-cran-munsell r-cran-nlme r-cran-nnet r-cran-plyr
+r-cran-rcolorbrewer r-cran-rcurl r-cran-rjava r-cran-rjson
+r-cran-rmysql  r-cran-rpart r-cran-rsqlite r-cran-scales
+r-cran-spatial r-cran-stringr  r-cran-survival r-cran-testthat
+r-cran-xml r-cran-zoo r-recommended
+
+In R Studio:
+
+install.packages(c("RCurl", "xlsx", "tidyr", "swirl", "rhdf5",
+"reshape2", "jsonlite", "httr", "ggplot2", "dplyr"))
+
+source("http://bioconductor.org/biocLite.R")
+biocLite("rhdf5")
