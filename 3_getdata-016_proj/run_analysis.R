@@ -69,7 +69,7 @@ testAndTrainTrimmed <- rbind(trainTrimmed,testTrimmed)
 # Reshape the data to allow easier summarization. 
 print("Creating tidy dataset...")
 melted <- melt(testAndTrainTrimmed, id.vars = c(1,2))
-grouped <- group_by(tbl_df(melted), Subject, Activity, variable)
+grouped <- group_by(as_tibble(melted), Subject, Activity, variable)
 summarized <- summarize(grouped, mean(value))
 names(summarized)[3:4] <- c("Variable", "Mean Value")
 print("Writing tidy dataset to tidy.csv")
