@@ -1,0 +1,7 @@
+.DS_Store
+.idea
+*~
+.Rhistory
+.RData
+/3_getdata-016_proj/UCI HAR Dataset/
+/4_exdata-010_proj1/household_power_consumption.txt
